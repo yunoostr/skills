@@ -5,5 +5,13 @@
   "author": { "name": "yunoostr" },
   "repository": "https://github.com/yunoostr/skills",
   "license": "MIT",
-  "skills": "./skills/"
+  "skills": [
+    "./skills/setup/",
+    "./skills/plan/",
+    "./skills/build/",
+    "./skills/delegate/",
+    "./skills/ship/",
+    "./skills/write/",
+    "./skills/improve/"
+  ]
 }

@@ -16,10 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test skills/*/*.test.mjs scripts/*.test.mjs
+      - run: node --test skills/*/*/*.test.mjs scripts/*.test.mjs
       - name: Banned characters
         run: |
-          if git grep -InE "$(printf '\xe2\x80\x94|\xe2\x80\x93|\xc2\xb7')" -- . ':!AGENTS.md' ':!skills/anti-slop/SKILL.md'; then
+          if git grep -InE "$(printf '\xe2\x80\x94|\xe2\x80\x93|\xc2\xb7')" -- . ':!AGENTS.md' ':!skills/write/anti-slop/SKILL.md'; then
             echo "Remove the characters above (em dash, en dash, middle dot)."
             exit 1
           fi
