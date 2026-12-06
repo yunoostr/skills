@@ -35,6 +35,7 @@ npx skills@latest add yunoostr/skills
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
 | [worker-brief](skills/worker-brief/SKILL.md) | What to put in the brief of a delegated agent so its diff comes back clean, and how to check it when it does. |
 | [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
+| [blast-radius](skills/blast-radius/SKILL.md) | What a small change can break: every caller and reader checked, and the one fact it is safe because of, proven with a run. |
 | [pull-request](skills/pull-request/SKILL.md) | `/pull-request`: a pull request description with screenshots, previewed and approved before anything is pushed. A GitHub Actions check holds every other pull request to the same template. |
 | [ci-fix](skills/ci-fix/SKILL.md) | Brings a pull request back to green CI: reproduces the first real error, fixes its cause without loosening any check, and stops when the failure isn't the pull request's. |
 | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request or a branch on three separate axes (correctness, standards, spec), with each finding at its file and line and a ready-to-merge verdict. |
