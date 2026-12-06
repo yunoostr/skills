@@ -32,6 +32,7 @@ npx skills@latest add yunoostr/skills
 | [no-comments](skills/no-comments/SKILL.md) | Strips useless comments from a diff and rewrites the code they were explaining so it reads on its own. |
 | [correct](skills/correct/SKILL.md) | `/correct`: finds the mistakes agents keep repeating in a repo and turns each one into code, a type, a check or a test, proven on the past mistake and written after your ok. |
 | [commit](skills/commit/SKILL.md) | `/commit`: a Conventional Commit, shown in full and committed only after your ok. A `commit-msg` hook holds every other commit to the same format. |
+| [retro](skills/retro/SKILL.md) | `/retro`: what slowed the agent down in a session, turned into checks, instructions, skill edits and docs, applied only after your ok. |
 | [to-project](skills/to-project/SKILL.md) | A feature or phase as a project in Linear or GitHub Issues, with its brief and milestones. |
 | [research](skills/research/SKILL.md) | A question answered from primary sources by a subagent, in one Markdown report where every claim has its link and read date. |
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
