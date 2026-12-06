@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const TYPES = ["feat", "fix", "refactor", "perf", "docs", "test", "ci", "chore"];
@@ -39,7 +39,7 @@ export function check(raw) {
 	return errors;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const errors = check(readFileSync(process.argv[2], "utf8"));
 	if (errors.length > 0) {
 		console.error(`Commit message rejected:\n${errors.map((e) => `- ${e}`).join("\n")}\n\n${FORMAT}`);

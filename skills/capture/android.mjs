@@ -205,7 +205,7 @@ async function stop(serial, out) {
 	fs.rmSync(dir, { recursive: true, force: true });
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	try {
 		const [first, ...more] = process.argv.slice(2);
 		if (first === "_loop") {
