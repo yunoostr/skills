@@ -1,0 +1,12 @@
+{
+  "name": "yunoostr",
+  "owner": { "name": "yunoostr" },
+  "description": "yunoostr's agent skills.",
+  "plugins": [
+    {
+      "name": "yunoostr-skills",
+      "source": "./",
+      "description": "A workflow from idea to pull request through Linear or GitHub Issues, plus the writing rules that keep agents from producing slop."
+    }
+  ]
+}

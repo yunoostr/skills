@@ -1,0 +1,26 @@
+<p align="center">
+  <img src=".github/assets/banner.jpg" alt="skills" width="100%">
+</p>
+
+# Skills
+
+The agent skills I use every day: a workflow from idea to pull request through Linear or GitHub Issues, plus the writing rules that keep agents from producing slop.
+
+## Install
+
+Claude Code:
+
+```bash
+/plugin marketplace add yunoostr/skills
+/plugin install yunoostr-skills@yunoostr
+```
+
+Any other agent (Cursor, Codex, OpenCode, Gemini CLI...):
+
+```bash
+npx skills@latest add yunoostr/skills
+```
+
+## License
+
+MIT
