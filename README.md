@@ -4,7 +4,7 @@
 
 # Skills
 
-The agent skills I use every day: a workflow from idea to pull request through Linear or GitHub Issues, plus the writing rules that keep agents from producing slop.
+The skills that survived my tests: from a two-line idea to a merged pull request, without the slop. Each one is a workflow I kept after trying it on real work with coding agents, from framing a feature through Linear or GitHub Issues to a reviewed pull request, plus the writing rules every agent follows along the way.
 
 ## Install
 

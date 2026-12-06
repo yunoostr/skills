@@ -1,8 +1,10 @@
 {
   "name": "yunoostr-skills",
   "version": "0.1.0",
-  "description": "A workflow from idea to pull request through Linear or GitHub Issues, plus the writing rules that keep agents from producing slop.",
-  "author": { "name": "yunoostr" },
+  "description": "The skills that survived my tests: from a two-line idea to a merged pull request, without the slop.",
+  "author": {
+    "name": "yunoostr"
+  },
   "repository": "https://github.com/yunoostr/skills",
   "license": "MIT",
   "skills": [
