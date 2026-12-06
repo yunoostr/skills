@@ -33,6 +33,7 @@ npx skills@latest add yunoostr/skills
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
 | [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
 | [pull-request](skills/pull-request/SKILL.md) | `/pull-request`: a pull request description with screenshots, previewed and approved before anything is pushed. A GitHub Actions check holds every other pull request to the same template. |
+| [ci-fix](skills/ci-fix/SKILL.md) | Brings a pull request back to green CI: reproduces the first real error, fixes its cause without loosening any check, and stops when the failure isn't the pull request's. |
 | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request or a branch on three separate axes (correctness, standards, spec), with each finding at its file and line and a ready-to-merge verdict. |
 | [worker-model](skills/worker-model/SKILL.md) | Picks the model and effort for each subagent or worker from its task, on Claude or OpenAI models. |
 | [brainstorm](skills/brainstorm/SKILL.md) | `/brainstorm <feature>`: one question at a time until nothing is assumed, then a spec and tasks in `docs/brainstorm/<date>-<topic>/`, with mockups and a tracker project or issue when you want them. |
@@ -45,6 +46,7 @@ npx skills@latest add yunoostr/skills
 | capture | Chrome or Chromium for web, ffmpeg for any video, the Android SDK (`adb`) for Android, Xcode for iOS. |
 | commit | Node 22+. |
 | pull-request | `gh` signed in, Node 22+. |
+| ci-fix | `gh` signed in. |
 
 ## License
 
