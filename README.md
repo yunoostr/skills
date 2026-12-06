@@ -28,6 +28,7 @@ npx skills@latest add yunoostr/skills
 | [anti-slop](skills/anti-slop/SKILL.md) | Writing that doesn't read as AI-generated. |
 | [translate-in-chat](skills/translate-in-chat/SKILL.md) | `/translate-in-chat fr <file>`: the file translated in the chat, the file itself untouched. |
 | [no-comments](skills/no-comments/SKILL.md) | Strips useless comments from a diff and rewrites the code they were explaining so it reads on its own. |
+| [correct](skills/correct/SKILL.md) | `/correct`: finds the mistakes agents keep repeating in a repo and turns each one into code, a type, a check or a test, proven on the past mistake and written after your ok. |
 | [commit](skills/commit/SKILL.md) | `/commit`: a Conventional Commit, shown in full and committed only after your ok. A `commit-msg` hook holds every other commit to the same format. |
 | [to-project](skills/to-project/SKILL.md) | A feature or phase as a project in Linear or GitHub Issues, with its brief and milestones. |
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
