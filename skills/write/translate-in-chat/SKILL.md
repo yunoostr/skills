@@ -1,7 +1,7 @@
 ---
 name: translate-in-chat
 description: Translate a text file into another language, in the chat, without touching the file.
-argument-hint: "<language code> <file>... (e.g. fr skills/anti-slop/SKILL.md)"
+argument-hint: "<language code> <file>... (e.g. fr skills/write/anti-slop/SKILL.md)"
 disable-model-invocation: true
 ---
 

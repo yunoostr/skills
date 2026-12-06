@@ -1,6 +1,16 @@
 # Writing skills in this repo
 
-Every skill lives in `skills/<name>/SKILL.md`, one flat folder per skill. Whatever the skill needs sits beside it: reference files, templates, scripts. Nothing in one skill's folder points into another's.
+Every skill lives in `skills/<category>/<name>/SKILL.md`. A category folder holds skill folders only:
+
+- `setup`: prepares a repository for the other skills.
+- `plan`: frames, researches and splits the work before any code.
+- `build`: writes, debugs and proves the code.
+- `delegate`: passes work to another agent.
+- `ship`: takes a diff to a mergeable pull request.
+- `write`: writes or translates text.
+- `improve`: makes the agent setup better from what went wrong.
+
+A new skill goes in the category of the README table it is listed under. The `skills` CLI skips folders named `build`, so the root `skills.sh.json` lists `skills/build` for it: keep that entry. Whatever the skill needs sits beside it: reference files, templates, scripts. Nothing in one skill's folder points into another's.
 
 ## Frontmatter
 
@@ -36,7 +46,7 @@ Node 22 or later, no dependencies, `.mjs`, with a `node --test` file next to the
 
 ## Prose
 
-Everything in this repo is in English and follows `skills/anti-slop/SKILL.md`. Before saving a file, `grep -nE "—|–|·" <file>` prints nothing.
+Everything in this repo is in English and follows `skills/write/anti-slop/SKILL.md`. Before saving a file, `grep -nE "—|–|·" <file>` prints nothing.
 
 ## Adding or renaming a skill
 
