@@ -26,6 +26,7 @@ npx skills@latest add yunoostr/skills
 | Skill | What it does |
 |---|---|
 | [anti-slop](skills/anti-slop/SKILL.md) | Writing that doesn't read as AI-generated. |
+| [translate-in-chat](skills/translate-in-chat/SKILL.md) | `/translate-in-chat fr <file>`: the file translated in the chat, the file itself untouched. |
 
 ## License
 
