@@ -21,6 +21,12 @@ Any other agent (Cursor, Codex, OpenCode, Gemini CLI...):
 npx skills@latest add yunoostr/skills
 ```
 
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [anti-slop](skills/anti-slop/SKILL.md) | Writing that doesn't read as AI-generated. |
+
 ## License
 
 MIT
