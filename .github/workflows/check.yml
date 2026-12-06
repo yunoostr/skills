@@ -1,0 +1,26 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test skills/*/*.test.mjs scripts/*.test.mjs
+      - name: Banned characters
+        run: |
+          if git grep -InE "$(printf '\xe2\x80\x94|\xe2\x80\x93|\xc2\xb7')" -- . ':!AGENTS.md' ':!skills/anti-slop/SKILL.md'; then
+            echo "Remove the characters above (em dash, en dash, middle dot)."
+            exit 1
+          fi
+      - run: node scripts/check-skills.mjs
