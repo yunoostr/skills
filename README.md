@@ -33,6 +33,7 @@ npx skills@latest add yunoostr/skills
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
 | [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
 | [pull-request](skills/pull-request/SKILL.md) | `/pull-request`: a pull request description with screenshots, previewed and approved before anything is pushed. A GitHub Actions check holds every other pull request to the same template. |
+| [worker-model](skills/worker-model/SKILL.md) | Picks the model and effort for each subagent or worker from its task, on Claude or OpenAI models. |
 
 ## Requirements
 
