@@ -32,6 +32,7 @@ npx skills@latest add yunoostr/skills
 | [to-project](skills/to-project/SKILL.md) | A feature or phase as a project in Linear or GitHub Issues, with its brief and milestones. |
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
 | [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
+| [pull-request](skills/pull-request/SKILL.md) | `/pull-request`: a pull request description with screenshots, previewed and approved before anything is pushed. A GitHub Actions check holds every other pull request to the same template. |
 
 ## Requirements
 
@@ -39,6 +40,7 @@ npx skills@latest add yunoostr/skills
 |---|---|
 | capture | Chrome or Chromium for web, ffmpeg for any video, the Android SDK (`adb`) for Android, Xcode for iOS. |
 | commit | Node 22+. |
+| pull-request | `gh` signed in, Node 22+. |
 
 ## License
 
