@@ -32,6 +32,7 @@ npx skills@latest add yunoostr/skills
 | [no-comments](skills/no-comments/SKILL.md) | Strips useless comments from a diff and rewrites the code they were explaining so it reads on its own. |
 | [commit](skills/commit/SKILL.md) | `/commit`: a Conventional Commit, shown in full and committed only after your ok. A `commit-msg` hook holds every other commit to the same format. |
 | [to-project](skills/to-project/SKILL.md) | A feature or phase as a project in Linear or GitHub Issues, with its brief and milestones. |
+| [research](skills/research/SKILL.md) | A question answered from primary sources by a subagent, in one Markdown report where every claim has its link and read date. |
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
 | [worker-brief](skills/worker-brief/SKILL.md) | What to put in the brief of a delegated agent so its diff comes back clean, and how to check it when it does. |
 | [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
