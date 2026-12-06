@@ -28,6 +28,13 @@ npx skills@latest add yunoostr/skills
 | [anti-slop](skills/anti-slop/SKILL.md) | Writing that doesn't read as AI-generated. |
 | [translate-in-chat](skills/translate-in-chat/SKILL.md) | `/translate-in-chat fr <file>`: the file translated in the chat, the file itself untouched. |
 | [no-comments](skills/no-comments/SKILL.md) | Strips useless comments from a diff and rewrites the code they were explaining so it reads on its own. |
+| [commit](skills/commit/SKILL.md) | `/commit`: a Conventional Commit, shown in full and committed only after your ok. A `commit-msg` hook holds every other commit to the same format. |
+
+## Requirements
+
+| Skill | Needs |
+|---|---|
+| commit | Node 22+. |
 
 ## License
 
