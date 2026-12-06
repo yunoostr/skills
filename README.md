@@ -31,11 +31,13 @@ npx skills@latest add yunoostr/skills
 | [commit](skills/commit/SKILL.md) | `/commit`: a Conventional Commit, shown in full and committed only after your ok. A `commit-msg` hook holds every other commit to the same format. |
 | [to-project](skills/to-project/SKILL.md) | A feature or phase as a project in Linear or GitHub Issues, with its brief and milestones. |
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
+| [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
 
 ## Requirements
 
 | Skill | Needs |
 |---|---|
+| capture | Chrome or Chromium for web, ffmpeg for any video, the Android SDK (`adb`) for Android, Xcode for iOS. |
 | commit | Node 22+. |
 
 ## License
