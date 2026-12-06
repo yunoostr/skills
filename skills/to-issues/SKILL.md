@@ -31,7 +31,7 @@ When in doubt, take the level above.
 
 1. **Find the project, and the milestone if it uses them.** If either is missing, ask. Never make one up.
 2. **Read the context**: the project's brief, the milestone's description, the designs it points to, then the issues already in it. Never recreate an existing issue.
-3. **Propose a split.** For each issue: title, risk, `needs-video` or not, blocked by. Each one ships on its own and can be tested through its acceptance criteria. Split an issue that mixes a risky part (schema, auth, native config) with a safe one, so the safe part stays low risk. Anything out of scope stays out.
+3. **Propose a split.** When a `docs/brainstorm/` folder already holds `tasks/` for this work, start from those tasks. For each issue: title, risk, `needs-video` or not, blocked by. Each one ships on its own and can be tested through its acceptance criteria. Split an issue that mixes a risky part (schema, auth, native config) with a safe one, so the safe part stays low risk. Anything out of scope stays out.
 4. **Write each issue** with the skeleton below, show them all, and wait for an explicit ok. Skip the wait only when the user already asked, in so many words, to split and create this project.
 5. **Create them in dependency order**, blockers first, with their labels and their blocked-by links to the issues already created, as the tracker's file says.
 6. **Reply** with each issue's identifier, risk, `needs-video` or not, and blockers, and say which ones can start now.
