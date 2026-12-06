@@ -31,6 +31,7 @@ npx skills@latest add yunoostr/skills
 | [commit](skills/commit/SKILL.md) | `/commit`: a Conventional Commit, shown in full and committed only after your ok. A `commit-msg` hook holds every other commit to the same format. |
 | [to-project](skills/to-project/SKILL.md) | A feature or phase as a project in Linear or GitHub Issues, with its brief and milestones. |
 | [to-issues](skills/to-issues/SKILL.md) | Splits a milestone into small issues in Linear or GitHub Issues, one pull request each. |
+| [worker-brief](skills/worker-brief/SKILL.md) | What to put in the brief of a delegated agent so its diff comes back clean, and how to check it when it does. |
 | [capture](skills/capture/SKILL.md) | Screenshots, or a video when asked, of a web, Android or iOS app, to prove a UI change. |
 | [pull-request](skills/pull-request/SKILL.md) | `/pull-request`: a pull request description with screenshots, previewed and approved before anything is pushed. A GitHub Actions check holds every other pull request to the same template. |
 | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request or a branch on three separate axes (correctness, standards, spec), with each finding at its file and line and a ready-to-merge verdict. |
