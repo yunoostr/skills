@@ -191,7 +191,7 @@ function preview(dir, title, baseArg) {
 	return 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const [command, ...rest] = process.argv.slice(2);
 	const option = (name) => {
 		const index = rest.indexOf(name);

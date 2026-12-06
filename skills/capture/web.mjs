@@ -334,7 +334,7 @@ async function record(flowFile, out) {
 	}
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const [command, ...rest] = process.argv.slice(2);
 	try {
 		if (command === "shot") {
