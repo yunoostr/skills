@@ -1,12 +1,9 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ASSETS_BRANCH = "pr-assets";
-const MEDIA = /\.(png|jpe?g|webp|mp4)$/i;
 const MIME = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif" };
 
 const git = (cwd, ...args) =>
@@ -15,29 +12,6 @@ const git = (cwd, ...args) =>
 		encoding: "utf8",
 		stdio: ["ignore", "pipe", "pipe"],
 	}).trim();
-
-export function branchSlug(branch) {
-	return branch.replaceAll("/", "-");
-}
-
-export function repoUrl(remoteUrl) {
-	const match = remoteUrl.match(/github\.com[:/]([^/]+)\/(.+?)(?:\.git)?\/?$/);
-	if (!match) throw new Error(`Not a GitHub remote: ${remoteUrl}`);
-	return `https://github.com/${match[1]}/${match[2]}`;
-}
-
-export function blobUrl(repo, sha, rel) {
-	const url = `${repo}/blob/${sha}/${rel.split("/").map(encodeURIComponent).join("/")}`;
-	return rel.toLowerCase().endsWith(".mp4") ? url : `${url}?raw=true`;
-}
-
-export function rewriteShots(body, urls) {
-	return Object.entries(urls).reduce(
-		(text, [name, url]) =>
-			text.replace(new RegExp(`(?<![\\w./-])(?:\\./)?shots/${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-]|\\.\\w)`, "g"), () => url),
-		body,
-	);
-}
 
 const escapeHtml = (text) =>
 	String(text).replace(
@@ -88,7 +62,7 @@ export function defaultBranch(repoDir, remote = "origin") {
 export function findBase(repoDir, remote = "origin") {
 	const current = git(repoDir, "branch", "--show-current");
 	const fallback = defaultBranch(repoDir, remote);
-	const skip = new Set(["HEAD", ASSETS_BRANCH, current]);
+	const skip = new Set(["HEAD", current]);
 	const prefix = `${remote}/`;
 	const candidates = git(
 		repoDir,
@@ -114,62 +88,6 @@ export function findBase(repoDir, remote = "origin") {
 		}
 	}
 	return best.name;
-}
-
-function remoteHasAssets(repoDir, remote) {
-	return git(repoDir, "ls-remote", "--heads", remote, ASSETS_BRANCH) !== "";
-}
-
-export function publishAssets({ repoDir, branch, files, remote = "origin" }) {
-	const slug = branchSlug(branch);
-	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pr-assets-"));
-	const worktree = path.join(tmp, "wt");
-	const localRef = `refs/heads/${ASSETS_BRANCH}`;
-	try {
-		if (remoteHasAssets(repoDir, remote)) {
-			git(repoDir, "fetch", "-q", remote, `+${localRef}:${localRef}`);
-			git(repoDir, "worktree", "add", "-q", worktree, ASSETS_BRANCH);
-		} else {
-			git(repoDir, "worktree", "add", "-q", "--orphan", "-b", ASSETS_BRANCH, worktree);
-		}
-		const target = path.join(worktree, slug);
-		fs.mkdirSync(target, { recursive: true });
-		const paths = files.map((file) => {
-			const name = path.basename(file);
-			fs.copyFileSync(file, path.join(target, name));
-			return `${slug}/${name}`;
-		});
-		git(worktree, "add", "--", ...paths);
-		git(worktree, "commit", "-q", "-m", `chore: screenshots for ${branch}`);
-		git(worktree, "push", "-q", remote, ASSETS_BRANCH);
-		return { sha: git(worktree, "rev-parse", "HEAD"), paths };
-	} finally {
-		try {
-			git(repoDir, "worktree", "remove", "--force", worktree);
-		} catch {}
-		fs.rmSync(tmp, { recursive: true, force: true });
-	}
-}
-
-function publish(dir, pr) {
-	const repoDir = git(process.cwd(), "rev-parse", "--show-toplevel");
-	const branch = git(repoDir, "branch", "--show-current");
-	const shotsDir = path.join(dir, "shots");
-	const files = fs.existsSync(shotsDir)
-		? fs.readdirSync(shotsDir).filter((f) => MEDIA.test(f)).sort().map((f) => path.join(shotsDir, f))
-		: [];
-	if (!files.length) {
-		console.log("No capture to publish.");
-		return 0;
-	}
-	const repo = repoUrl(git(repoDir, "remote", "get-url", "origin"));
-	const { sha, paths } = publishAssets({ repoDir, branch, files });
-	const urls = Object.fromEntries(paths.map((rel) => [path.basename(rel), blobUrl(repo, sha, rel)]));
-	const bodyFile = path.join(dir, "body.md");
-	fs.writeFileSync(bodyFile, rewriteShots(fs.readFileSync(bodyFile, "utf8"), urls));
-	for (const url of Object.values(urls)) console.log(url);
-	if (pr) execFileSync("gh", ["pr", "edit", pr, "--body-file", bodyFile], { cwd: repoDir, stdio: "inherit" });
-	return 0;
 }
 
 function preview(dir, title, baseArg) {
@@ -202,9 +120,8 @@ if (fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
 		console.log(findBase(git(process.cwd(), "rev-parse", "--show-toplevel")));
 		process.exit(0);
 	} else if (command === "preview") process.exit(preview(dir, option("--title"), option("--base")));
-	else if (command === "publish") process.exit(publish(dir, option("--pr")));
 	else {
-		console.error("Usage: node pr.mjs <base|preview|publish> [dir] [--title <title>] [--base <branch>] [--pr <n>]");
+		console.error("Usage: node pr.mjs <base|preview> [dir] [--title <title>] [--base <branch>]");
 		process.exit(2);
 	}
 }

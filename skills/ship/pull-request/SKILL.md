@@ -52,14 +52,20 @@ Refs <ISSUE-ID>
 5. **Write `<dir>/body.md`** from the template. Reference each capture as `![<caption>](shots/<file>)`. Check it: `node <this folder>/pr-check.mjs <template file> --title "<title>" --body-file <dir>/body.md` prints nothing.
 6. **Preview.** `node <this folder>/pr.mjs preview <dir> --title "<title>" --base <base>`, then open `<dir>/preview.html` in a browser or give its absolute path. Add one line on what the pull request contains, and ask: `Push and open the pull request? (yes / change something)`. Only an explicit yes ("yes", "ok", "go", "vas-y") counts, and only for this preview. Anything else is a change: apply it, preview again, wait again.
 7. **After the ok, in this order:**
-   1. `node <this folder>/pr.mjs publish <dir>`, skipped without captures. It puts them on the `pr-assets` branch, never on the pull request's branch, and points `body.md` at their pinned URLs.
-   2. `git push -u origin <branch>`.
-   3. `gh pr edit <branch> --title "<title>" --body-file <dir>/body.md` when `gh pr view <branch>` finds a pull request, else `gh pr create --base <base> --head <branch> --title "<title>" --body-file <dir>/body.md`.
-   4. `node <this folder>/pr-wait.mjs <n>` waits for the checks and prints the failing lines. On a failure, fix it, push, and run it again.
-   5. Reply with the pull request link.
+   1. `git push -u origin <branch>`.
+   2. From `<dir>`, with one `--attach shots/<file>` per capture: `gh pr edit <branch> --title "<title>" --body-file body.md --attach ...` when `gh pr view <branch>` finds a pull request, else `gh pr create --base <base> --head <branch> --title "<title>" --body-file body.md --attach ...`. Then `gh pr view <branch> --json body -q .body | grep -n "shots/"` prints nothing.
+   3. `node <this folder>/pr-wait.mjs <n>` waits for the checks and prints the failing lines. On a failure, fix it, push, and run it again.
+   4. Reply with the pull request link.
 
-Never merge, never push to someone else's branch, never push `pr-assets` content to the pull request's branch.
+Never merge, never push to someone else's branch, never commit `shots/` to any branch.
 
 ## Captures on GitHub
 
-`gh` cannot upload images, so `pr.mjs publish` pushes `shots/*` (PNG, JPG, WebP, MP4) to the orphan branch `pr-assets`, one folder per pull request branch, and rewrites each `shots/<file>` in `body.md` to `https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true`. On a private repo that pinned form is the only one that shows for a signed-in reader; a bare `raw.githubusercontent.com` URL breaks there. On a public repo the captures are public too. `pr.mjs publish <dir> --pr <n>` also updates the body of an existing pull request.
+`--attach` (gh 2.99.0 or later, `gh --version`) uploads each file to GitHub and swaps its `shots/<file>` reference in the body for the uploaded URL. When gh is older, stop and ask the user to update it; never push captures to a branch instead.
+
+- **Run gh from `<dir>`.** gh matches a reference to an attached file on its absolute path, so `shots/<file>` only resolves from the folder that holds `shots/`.
+- **Markdown references only**: `![<caption>](shots/<file>)` or `[<text>](shots/<file>)`. An `<img src="shots/...">` tag stays a local path and renders broken.
+- **50 files** per command at most. Attach the rest with `gh pr edit <n> --attach shots/<file>`, without `--body-file`: gh rewrites the body the pull request already has.
+- **Video** (MP4): alone in its paragraph it becomes a player, anywhere else a link.
+- **Who can upload**: a user with write access to the repo, on github.com. A GitHub App installation token, including the one GitHub Actions gets, may be refused, and GitHub Enterprise Server has no attachments.
+- **A failed upload** still creates or updates the pull request with the files that went through, and gh exits non-zero. Run `gh pr edit <n> --attach shots/<file>` from `<dir>` with the missing files only; never create the pull request again.
