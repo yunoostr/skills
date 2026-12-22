@@ -51,3 +51,7 @@ Everything in this repo is in English and follows `skills/write/anti-slop/SKILL.
 ## Adding or renaming a skill
 
 Update its line in `README.md`.
+
+## Plugin version
+
+Neither `.claude-plugin/plugin.json` nor the plugin's entry in `marketplace.json` has a `version`, so Claude Code uses the latest commit as the version and every merge is an update. Keep it out of both: a fixed number hides new commits from `claude plugin update` until someone changes it.
