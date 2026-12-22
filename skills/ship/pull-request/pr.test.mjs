@@ -76,13 +76,14 @@ test("uses the remote's default branch when it is not main", () => {
 	assert.equal(findBase(repo), "develop");
 });
 
-// Repos from before gh --attach still have the orphan pr-assets branch; it is never an ancestor of HEAD.
-test("ignores an old orphan pr-assets branch when looking for the base", () => {
+// Repos from before gh --attach keep the orphan pr-assets branch: never an ancestor of HEAD, so never the base.
+test("ignores an old orphan pr-assets branch when it is the only other remote branch", () => {
 	const { repo } = fixture();
 	commitOn(repo, "x.txt");
 	git(repo, "switch", "-q", "--orphan", "pr-assets");
 	commitOn(repo, "a.png");
 	git(repo, "push", "-q", "origin", "pr-assets");
 	git(repo, "switch", "-q", "feat/x");
+	git(repo, "update-ref", "-d", "refs/remotes/origin/main");
 	assert.equal(findBase(repo), "main");
 });
