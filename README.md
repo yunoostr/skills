@@ -89,7 +89,7 @@ A feature usually goes through them in this order: `/setup-repo` once, `/brainst
 | capture | Chrome or Chromium for web, ffmpeg for any video, the Android SDK (`adb`) for Android, Xcode for iOS. |
 | ci-fix | `gh` signed in. |
 | commit | Node 22+. |
-| pull-request | `gh` signed in, Node 22+. |
+| pull-request | `gh` 2.99.0+ signed in, Node 22+. |
 | to-project, to-issues | The Linear MCP server for Linear, or `gh` signed in for GitHub Issues. |
 
 ## License

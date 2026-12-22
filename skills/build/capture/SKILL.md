@@ -21,7 +21,7 @@ If the project's `AGENTS.md` or `CLAUDE.md` names its own capture scripts (some 
 2. **List the captures** before taking any: the screens, the states, and whether a video is needed. Reach each state first: a click, a typed value or an open menu goes in the capture command (`web.md`) or is done on the device before the shot.
 3. **Take them** into the folder, one command per capture.
 4. **Check every image** before handing it over: open it and confirm that it shows the right state, with no keyboard, toast, loading spinner or debug banner left over. For a video, check a frame at the start, the middle and the end. Retake what fails, never hand over a doubtful image.
-5. **Hand over** the folder path and the list of files with one caption each. Publishing them (a pull request, an issue) is the caller's job.
+5. **Hand over** the folder path and the list of files with one caption and the window size each (`390x844`). Publishing them (a pull request, an issue) is the caller's job.
 
 ## Example
 

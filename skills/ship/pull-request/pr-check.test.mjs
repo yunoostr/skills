@@ -33,6 +33,26 @@ test("accepts a filled body without its optional sections", () => {
 	assert.deepEqual(run(), []);
 });
 
+test("accepts screenshot tables, one window size per heading", () => {
+	const shots = [
+		"## Screenshots",
+		"### Mobile (390×844)",
+		"",
+		"| Before | After |",
+		"| --- | --- |",
+		"| ![Sign-in, before](shots/01-sign-in-before.png) | ![Sign-in, after](shots/02-sign-in-after.png) |",
+		"",
+		"The error now sits under the field.",
+		"",
+		"### Desktop (1280×800)",
+		"",
+		"![Dashboard](shots/03-dashboard.png)",
+		"",
+		"## How to test",
+	].join("\n");
+	assert.deepEqual(run({ body: body.replace("## How to test", shots) }), []);
+});
+
 test("accepts optional sections when present, with the template's comment kept", () => {
 	const full = body
 		.replace("## How to test", "## Screenshots <!-- optional -->\n![home](https://x/y.png)\nThe new button.\n\n## How to test")

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { blobUrl, branchSlug, findBase, inlineShots, previewHtml, publishAssets, repoUrl, rewriteShots } from "./pr.mjs";
+import { findBase, inlineShots, previewHtml } from "./pr.mjs";
 
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 
@@ -22,12 +22,7 @@ function fixture() {
 	git(repo, "remote", "add", "origin", remote);
 	git(repo, "push", "-q", "origin", "main");
 	git(repo, "switch", "-q", "-c", "feat/x");
-	const file = (name, bytes) => {
-		const target = path.join(root, name);
-		fs.writeFileSync(target, Buffer.from(bytes));
-		return target;
-	};
-	return { root, remote, repo, file };
+	return { root, remote, repo };
 }
 
 function commitOn(repo, name) {
@@ -35,79 +30,6 @@ function commitOn(repo, name) {
 	git(repo, "add", name);
 	git(repo, "commit", "-q", "-m", name);
 }
-
-test("parses ssh and https remotes", () => {
-	const expected = "https://github.com/acme/app";
-	assert.equal(repoUrl("git@github.com:acme/app.git"), expected);
-	assert.equal(repoUrl("https://github.com/acme/app.git"), expected);
-	assert.equal(repoUrl("https://github.com/acme/app"), expected);
-	assert.throws(() => repoUrl("https://gitlab.com/a/b.git"));
-	assert.equal(branchSlug("feat/dark-mode"), "feat-dark-mode");
-});
-
-test("pins a capture to a blob URL, with ?raw=true on everything but videos", () => {
-	const repo = "https://github.com/o/r";
-	assert.equal(blobUrl(repo, "abc", "feat-x/01-home.png"), `${repo}/blob/abc/feat-x/01-home.png?raw=true`);
-	assert.equal(blobUrl(repo, "abc", "feat-x/flow.mp4"), `${repo}/blob/abc/feat-x/flow.mp4`);
-	assert.equal(blobUrl(repo, "abc", "feat-x/a b.png"), `${repo}/blob/abc/feat-x/a%20b.png?raw=true`);
-});
-
-test("rewrites every shots/<file> reference and nothing else", () => {
-	const urls = { "01-home.png": "https://u/1?raw=true", "flow.mp4": "https://u/flow.mp4" };
-	const body = [
-		"![home](shots/01-home.png)",
-		'<img src="./shots/01-home.png" width="260">',
-		"[video](shots/flow.mp4)",
-		"![other](shots/missing.png)",
-		"![kept](other-shots/01-home.png)",
-		"![kept](https://x/shots/01-home.png)",
-		"![kept](shots/01-home.png.bak)",
-	].join("\n");
-	assert.equal(
-		rewriteShots(body, urls),
-		[
-			"![home](https://u/1?raw=true)",
-			'<img src="https://u/1?raw=true" width="260">',
-			"[video](https://u/flow.mp4)",
-			"![other](shots/missing.png)",
-			"![kept](other-shots/01-home.png)",
-			"![kept](https://x/shots/01-home.png)",
-			"![kept](shots/01-home.png.bak)",
-		].join("\n"),
-	);
-});
-
-test("creates pr-assets as an orphan, one folder per branch", () => {
-	const { remote, repo, file } = fixture();
-	const { sha, paths } = publishAssets({ repoDir: repo, branch: "feat/x", files: [file("a.png", [1, 2, 3])] });
-	assert.deepEqual(paths, ["feat-x/a.png"]);
-	assert.equal(git(remote, "rev-list", "--count", sha), "1");
-	assert.deepEqual([...execFileSync("git", ["show", `${sha}:feat-x/a.png`], { cwd: remote })], [1, 2, 3]);
-	assert.equal(git(remote, "rev-parse", "pr-assets"), sha);
-});
-
-test("republishing keeps the old commit reachable", () => {
-	const { remote, repo, file } = fixture();
-	const first = publishAssets({ repoDir: repo, branch: "feat/x", files: [file("a.png", [1])] }).sha;
-	const second = publishAssets({ repoDir: repo, branch: "feat/x", files: [file("a.png", [2])] }).sha;
-	assert.notEqual(first, second);
-	assert.equal(git(remote, "rev-parse", `${second}^`), first);
-	assert.deepEqual([...execFileSync("git", ["show", `${first}:feat-x/a.png`], { cwd: remote })], [1]);
-});
-
-test("publishing leaves the working branch untouched", () => {
-	const { repo, file } = fixture();
-	fs.writeFileSync(path.join(repo, "wip.txt"), "uncommitted\n");
-	const state = () => ({
-		branch: git(repo, "branch", "--show-current"),
-		head: git(repo, "rev-parse", "HEAD"),
-		status: git(repo, "status", "--porcelain"),
-		worktrees: git(repo, "worktree", "list"),
-	});
-	const before = state();
-	publishAssets({ repoDir: repo, branch: "feat/x", files: [file("a.png", [9])] });
-	assert.deepEqual(state(), before);
-});
 
 test("preview looks like the PR page", () => {
 	const html = previewHtml({ title: "feat: add <thing>", bodyHtml: "<h2>Context</h2>", branch: "feat/x", base: "feat/base", commits: 3 });
@@ -154,9 +76,14 @@ test("uses the remote's default branch when it is not main", () => {
 	assert.equal(findBase(repo), "develop");
 });
 
-test("ignores pr-assets when looking for the base", () => {
-	const { repo, file } = fixture();
+// Repos from before gh --attach keep the orphan pr-assets branch: never an ancestor of HEAD, so never the base.
+test("ignores an old orphan pr-assets branch when it is the only other remote branch", () => {
+	const { repo } = fixture();
 	commitOn(repo, "x.txt");
-	publishAssets({ repoDir: repo, branch: "feat/x", files: [file("a.png", [1])] });
+	git(repo, "switch", "-q", "--orphan", "pr-assets");
+	commitOn(repo, "a.png");
+	git(repo, "push", "-q", "origin", "pr-assets");
+	git(repo, "switch", "-q", "feat/x");
+	git(repo, "update-ref", "-d", "refs/remotes/origin/main");
 	assert.equal(findBase(repo), "main");
 });

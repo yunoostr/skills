@@ -5,7 +5,7 @@
 - <grouped by area, one short line per change a reviewer should know about>
 
 ## Screenshots <!-- optional -->
-<captures, each with one line on what to look at>
+<one table per window size, size in its ### heading, one line on what to look at>
 
 ## How to test
 1. <exact commands and clicks, with the expected result>
