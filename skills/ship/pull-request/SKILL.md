@@ -72,7 +72,7 @@ The error message now sits under the field instead of in a toast.
 6. **Preview.** `node <this folder>/pr.mjs preview <dir> --title "<title>" --base <base>`, then open `<dir>/preview.html` in a browser or give its absolute path. Add one line on what the pull request contains, and ask: `Push and open the pull request? (yes / change something)`. Only an explicit yes ("yes", "ok", "go", "vas-y") counts, and only for this preview. Anything else is a change: apply it, preview again, wait again.
 7. **After the ok, in this order:**
    1. `git push -u origin <branch>`.
-   2. From `<dir>`, with one `--attach shots/<file>` per capture: `gh pr edit <branch> --title "<title>" --body-file body.md --attach ...` when `gh pr view <branch>` finds a pull request, else `gh pr create --base <base> --head <branch> --title "<title>" --body-file body.md --attach ...`. Then `gh pr view <branch> --json body -q .body | grep -n "shots/"` prints nothing.
+   2. From `<dir>`, with one `--attach shots/<file>` per capture: `gh pr edit <branch> --title "<title>" --body-file body.md --attach ...` when `gh pr view <branch>` finds a pull request, else `gh pr create --base <base> --head <branch> --title "<title>" --body-file body.md --attach ...`. Then `gh pr view <branch> --json body -q .body | grep -n "](shots/"` prints nothing.
    3. `node <this folder>/pr-wait.mjs <n>` waits for the checks and prints the failing lines. On a failure, fix it, push, and run it again.
    4. Reply with the pull request link.
 
