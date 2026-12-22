@@ -46,7 +46,7 @@ Captures are grouped by window size, one `### <device> (<width>×<height>)` head
 - **Before and after**: one row per screen, the old state on the left.
 - **New screens** with no before: side by side in one row, one column per screen.
 - **One wide screen** (a desktop page alone): the image on its own line, no table.
-- **A video** goes on its own line outside any table, where GitHub plays it.
+- **A video** (MP4) goes on its own line outside any table: alone in its paragraph GitHub plays it, anywhere else it is a link.
 
 ```markdown
 ### Mobile (390×844)
@@ -72,7 +72,7 @@ The error message now sits under the field instead of in a toast.
 6. **Preview.** `node <this folder>/pr.mjs preview <dir> --title "<title>" --base <base>`, then open `<dir>/preview.html` in a browser or give its absolute path. Add one line on what the pull request contains, and ask: `Push and open the pull request? (yes / change something)`. Only an explicit yes ("yes", "ok", "go", "vas-y") counts, and only for this preview. Anything else is a change: apply it, preview again, wait again.
 7. **After the ok, in this order:**
    1. `git push -u origin <branch>`.
-   2. From `<dir>`, with one `--attach shots/<file>` per capture: `gh pr edit <branch> --title "<title>" --body-file body.md --attach ...` when `gh pr view <branch>` finds a pull request, else `gh pr create --base <base> --head <branch> --title "<title>" --body-file body.md --attach ...`. Then `gh pr view <branch> --json body -q .body | grep -n "](shots/"` prints nothing.
+   2. From `<dir>`, with one `--attach shots/<file>` per capture: `gh pr edit <branch> --title "<title>" --body-file body.md --attach ...` when `gh pr view <branch>` finds a pull request, else `gh pr create --base <base> --head <branch> --title "<title>" --body-file body.md --attach ...`. Then `gh pr view <branch> --json body -q .body | grep -nE '(\]\(|src=")(\./)?shots/'` prints nothing: no image path, Markdown or `<img>`, is left local.
    3. `node <this folder>/pr-wait.mjs <n>` waits for the checks and prints the failing lines. On a failure, fix it, push, and run it again.
    4. Reply with the pull request link.
 
@@ -84,7 +84,6 @@ Never merge, never push to someone else's branch, never commit `shots/` to any b
 
 - **Run gh from `<dir>`.** gh matches a reference to an attached file on its absolute path, so `shots/<file>` only resolves from the folder that holds `shots/`.
 - **Markdown references only**: `![<caption>](shots/<file>)` or `[<text>](shots/<file>)`. An `<img src="shots/...">` tag stays a local path and renders broken.
-- **50 files** per command at most. Attach the rest with `gh pr edit <n> --attach shots/<file>`, without `--body-file`: gh rewrites the body the pull request already has.
-- **Video** (MP4): alone in its paragraph it becomes a player, anywhere else a link.
-- **Who can upload**: a user with write access to the repo, on github.com. A GitHub App installation token, including the one GitHub Actions gets, may be refused, and GitHub Enterprise Server has no attachments.
-- **A failed upload** still creates or updates the pull request with the files that went through, and gh exits non-zero. Run `gh pr edit <n> --attach shots/<file>` from `<dir>` with the missing files only; never create the pull request again.
+- **Limits**: 10 MB per image, 100 MB per video, 50 files per command. Attach the rest with `gh pr edit <n> --attach shots/<file>`, without `--body-file`: gh rewrites the body the pull request already has.
+- **Who can upload**: a user with write access to the repo, on github.com or a ghe.com tenant. A GitHub App installation token, including the one GitHub Actions gets, may be refused, and GitHub Enterprise Server has no attachments.
+- **A failed upload** stops gh at that file, without trying the next ones, and gh exits non-zero. When no file went through, `gh pr create` creates nothing (`no pull request was created`): run it again. Once one file went through, the pull request exists with those files: run `gh pr edit <n> --attach shots/<file>` from `<dir>` with the missing files only, never `gh pr create` again.
