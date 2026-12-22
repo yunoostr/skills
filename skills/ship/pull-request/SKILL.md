@@ -23,7 +23,7 @@ The repo's `.github/pull_request_template.md` is the single source of truth. Wit
 - <grouped by area, one short line per change a reviewer should know about>
 
 ## Screenshots <!-- optional -->
-<captures, each with one line on what to look at>
+<one table per window size, size in its ### heading, one line on what to look at>
 
 ## How to test
 1. <exact commands and clicks, with the expected result>
@@ -39,6 +39,25 @@ Refs <ISSUE-ID>
 - The title follows the commit format: `<type>(<scope>): <what changes>`, 72 characters at most, no final period.
 - Write in the language of the repo's template. Call the Skill tool with "anti-slop" for the wording. Credit no AI tool.
 
+## Screenshots layout
+
+Captures are grouped by window size, one `### <device> (<width>×<height>)` heading per size, so every image in a table has the same size and the rows line up. Under each heading:
+
+- **Before and after**: one row per screen, the old state on the left.
+- **New screens** with no before: side by side in one row, one column per screen.
+- **One wide screen** (a desktop page alone): the image on its own line, no table.
+- **A video** goes on its own line outside any table, where GitHub plays it.
+
+```markdown
+### Mobile (390×844)
+
+| Before | After |
+| --- | --- |
+| ![Sign-in, before](shots/01-sign-in-before.png) | ![Sign-in, after](shots/02-sign-in-after.png) |
+
+The error message now sits under the field instead of in a toast.
+```
+
 ## Working folder
 
 `<dir>` is `$(git rev-parse --path-format=absolute --git-common-dir)/pull-requests/<branch with / replaced by ->`. It sits inside `.git`, so drafts are never committed. It holds `body.md`, `shots/` and `preview.html`.
@@ -48,8 +67,8 @@ Refs <ISSUE-ID>
 1. **Find the base.** `node <this folder>/pr.mjs base` prints `<base>`: the default branch, or the parent of a stacked branch. A stacked pull request says so in Context and merges after its base.
 2. **Read the work.** `git log origin/<base>..HEAD`, `git diff origin/<base>...HEAD --stat`, the files that matter, and the issue when there is one.
 3. **Run the repo's own checks**, the commands its CI runs. Stop on red and tell the user what failed.
-4. **Capture, only when something visible changed.** Call the Skill tool with "capture", with `<dir>/shots/` as the folder. Skip this step for a change nobody can see, and prove it under "How to test" with a command and its output.
-5. **Write `<dir>/body.md`** from the template. Reference each capture as `![<caption>](shots/<file>)`. Check it: `node <this folder>/pr-check.mjs <template file> --title "<title>" --body-file <dir>/body.md` prints nothing.
+4. **Capture, only when something visible changed.** Call the Skill tool with "capture", with `<dir>/shots/` as the folder; a before and its after are taken at the same window size. Skip this step for a change nobody can see, and prove it under "How to test" with a command and its output.
+5. **Write `<dir>/body.md`** from the template. Lay out the captures as in "Screenshots layout". Check it: `node <this folder>/pr-check.mjs <template file> --title "<title>" --body-file <dir>/body.md` prints nothing.
 6. **Preview.** `node <this folder>/pr.mjs preview <dir> --title "<title>" --base <base>`, then open `<dir>/preview.html` in a browser or give its absolute path. Add one line on what the pull request contains, and ask: `Push and open the pull request? (yes / change something)`. Only an explicit yes ("yes", "ok", "go", "vas-y") counts, and only for this preview. Anything else is a change: apply it, preview again, wait again.
 7. **After the ok, in this order:**
    1. `git push -u origin <branch>`.
